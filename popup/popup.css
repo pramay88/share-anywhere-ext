@@ -38,6 +38,89 @@ body {
 
 /* Header */
 .header {
+    text-align: center;
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.app-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* QR Main Section */
+.qr-main-section {
+    padding: 20px;
+}
+
+.url-display {
+    margin-bottom: 20px;
+}
+
+.url-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.url-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    font-family: monospace;
+}
+
+.qr-container {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: center;
+}
+
+#qr-canvas {
+    max-width: 200px;
+    height: auto;
+    margin: 0 auto 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#qr-canvas img {
+    max-width: 100%;
+    height: auto;
+}
+
+.qr-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Loading Overlay */
+.header {
     padding: 16px 20px;
     border-bottom: 1px solid var(--border-color);
     background: var(--bg-primary);

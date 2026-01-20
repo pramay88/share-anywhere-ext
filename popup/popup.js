@@ -20,11 +20,30 @@ async function loadCurrentUrl() {
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
         if (tab && tab.url) {
             document.getElementById('current-url').value = tab.url;
+            return tab.url;
         }
     } catch (error) {
         console.error('Error loading current URL:', error);
         document.getElementById('current-url').value = 'Unable to load URL';
+        return null;
     }
+}
+
+// Check if URL is a browser internal page
+function isBrowserInternalPage(url) {
+    if (!url) return true;
+
+    const internalProtocols = [
+        'chrome://',
+        'chrome-extension://',
+        'brave://',
+        'edge://',
+        'about:',
+        'file://',
+        'view-source:'
+    ];
+
+    return internalProtocols.some(protocol => url.startsWith(protocol));
 }
 
 // Generate QR code for current URL
@@ -33,7 +52,13 @@ async function generateQRForCurrentUrl() {
     const url = urlInput.value;
 
     if (!url || url === 'Unable to load URL') {
-        console.error('No URL to generate QR code');
+        showMessage('No URL available');
+        return;
+    }
+
+    // Check if it's a browser internal page
+    if (isBrowserInternalPage(url)) {
+        showMessage('QR codes cannot be generated for browser internal pages');
         return;
     }
 
@@ -46,9 +71,16 @@ async function generateQRForCurrentUrl() {
         console.log('QR code generated for:', url);
     } catch (error) {
         console.error('Error generating QR code:', error);
+        showMessage('Failed to generate QR code');
     } finally {
         showLoading(false);
     }
+}
+
+// Show message in QR container
+function showMessage(message) {
+    const qrContainer = document.getElementById('qr-canvas');
+    qrContainer.innerHTML = `<p style="color: var(--text-secondary); font-size: 13px; padding: 20px;">${message}</p>`;
 }
 
 // Show loading overlay
@@ -70,12 +102,17 @@ async function copyCurrentUrl() {
         return;
     }
 
+    // Don't copy browser internal URLs
+    if (isBrowserInternalPage(url)) {
+        return;
+    }
+
     try {
         await navigator.clipboard.writeText(url);
 
         // Visual feedback - change button color briefly
         const btn = document.getElementById('copy-url-btn');
-        btn.style.background = '#10b981';
+        btn.style.background = '#58504fff';
         setTimeout(() => {
             btn.style.background = '';
         }, 1000);

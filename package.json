@@ -1,0 +1,32 @@
+{
+    "name": "share-anywhere-extension",
+    "version": "1.0.0",
+    "description": "ShareAnywhere Chrome extension - Share URLs, text, and files instantly",
+    "main": "background.js",
+    "scripts": {
+        "build": "echo 'No build step required - extension is ready to load'",
+        "package": "zip -r share-anywhere-extension.zip . -x '*.git*' -x 'node_modules/*' -x 'package*.json' -x '.env'"
+    },
+    "icons": {
+        "128": "icons/logo.png"
+    },
+    "action": {
+        "default_icon": {
+            "16": "icons/logo.png",
+            "32": "icons/logo.png"
+        }
+    },
+    "keywords": [
+        "chrome-extension",
+        "file-sharing",
+        "url-sharing",
+        "qr-code",
+        "firebase"
+    ],
+    "author": "pramay88",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/pramay88/share-anywhere-ext"
+    }
+}

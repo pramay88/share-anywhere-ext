@@ -4,6 +4,11 @@
 document.addEventListener('DOMContentLoaded', async () => {
     await loadCurrentUrl();
     await generateQRForCurrentUrl();
+
+    // Close button
+    document.getElementById('close-btn').addEventListener('click', () => {
+        window.close();
+    });
 });
 
 // Load current tab URL

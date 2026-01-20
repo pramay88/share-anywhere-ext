@@ -100,9 +100,8 @@ async function shareUrl() {
         // Display share code
         document.getElementById('url-share-code').textContent = result.shareCode;
 
-        // Generate QR code
-        const receiveUrl = getReceiveUrl(result.shareCode);
-        generateQRCode(receiveUrl, 'qr-canvas');
+        // Generate QR code with the actual URL (not the receive page)
+        generateQRCode(url, 'qr-canvas');
 
         // Show result
         document.getElementById('url-result').classList.remove('hidden');
@@ -185,26 +184,6 @@ async function copyShareLink() {
 
     const link = getReceiveUrl(currentShareCode);
     await copyToClipboard(link, 'Link');
-}
-
-// Generate QR code
-function generateQRCode(url, canvasId) {
-    const canvas = document.getElementById(canvasId);
-    if (!canvas) return;
-
-    // Use QRCode library (loaded from CDN)
-    QRCode.toCanvas(canvas, url, {
-        width: 200,
-        margin: 2,
-        color: {
-            dark: '#000000',
-            light: '#FFFFFF'
-        }
-    }, (error) => {
-        if (error) {
-            console.error('Error generating QR code:', error);
-        }
-    });
 }
 
 // Show loading overlay

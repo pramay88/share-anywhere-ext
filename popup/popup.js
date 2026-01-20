@@ -9,6 +9,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('close-btn').addEventListener('click', () => {
         window.close();
     });
+
+    // Copy URL button
+    document.getElementById('copy-url-btn').addEventListener('click', copyCurrentUrl);
 });
 
 // Load current tab URL
@@ -55,5 +58,30 @@ function showLoading(show) {
         overlay.classList.remove('hidden');
     } else {
         overlay.classList.add('hidden');
+    }
+}
+
+// Copy current URL to clipboard
+async function copyCurrentUrl() {
+    const urlInput = document.getElementById('current-url');
+    const url = urlInput.value;
+
+    if (!url || url === 'Unable to load URL') {
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(url);
+
+        // Visual feedback - change button color briefly
+        const btn = document.getElementById('copy-url-btn');
+        btn.style.background = '#10b981';
+        setTimeout(() => {
+            btn.style.background = '';
+        }, 1000);
+
+        console.log('URL copied to clipboard');
+    } catch (error) {
+        console.error('Error copying URL:', error);
     }
 }

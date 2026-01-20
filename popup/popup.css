@@ -109,8 +109,15 @@ body {
     margin-bottom: 6px;
 }
 
+.url-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
 .url-input {
-    width: 100%;
+    flex: 1;
     padding: 8px 10px;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
@@ -118,6 +125,36 @@ body {
     color: var(--text-primary);
     background: var(--bg-secondary);
     font-family: monospace;
+}
+
+.copy-url-btn {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: var(--primary-orange);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.copy-url-btn:hover {
+    background: #ff5520;
+    transform: scale(1.05);
+}
+
+.copy-url-btn:active {
+    transform: scale(0.95);
+}
+
+.copy-url-btn svg {
+    width: 16px;
+    height: 16px;
 }
 
 .qr-container {

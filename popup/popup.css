@@ -189,6 +189,25 @@ body {
     margin: 0;
 }
 
+/* Footer */
+.footer {
+    padding: 8px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.footer-link {
+    font-size: 10px;    
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+    color: var(--primary-orange);
+}
+
 /* Loading Overlay */
 .header {
     padding: 16px 20px;
